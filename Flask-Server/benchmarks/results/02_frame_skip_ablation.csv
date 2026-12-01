@@ -1,0 +1,5 @@
+frame_skip_k,frames_inferred,mean_infer_ms,effective_stream_fps,event_recall_vs_k1,raw_db_alerts,dedup_db_alerts,duplicate_reduction_pct
+1,300,28.87,34.64,1.0,0,0,0.0
+3,100,28.91,103.77,1.0,0,0,0.0
+5,60,28.85,173.33,1.0,0,0,0.0
+10,30,29.0,344.82,1.0,0,0,0.0

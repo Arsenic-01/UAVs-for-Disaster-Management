@@ -1,0 +1,7 @@
+polygon,area_m2,uav1_only_path_m,uav1_only_time_s,uav1_plan_ms,dual_uav1_path_m,dual_uav2_path_m,dual_makespan_s,speedup_ratio,area_balance_ratio,overlap_m2,dual_plan_ms,status
+P1_Square_100m,9434.3,985.4,252.1,4.82,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'
+P2_Rectangle_180x100m,16981.8,1891.7,433.3,5.69,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'
+P3_Trapezoid,13491.1,1510.6,364.6,6.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'
+P4_Irregular_Pentagon,13443.9,1488.8,350.3,6.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'
+P5_Narrow_Corridor,9340.0,990.0,218.0,5.17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'
+P6_Concave_L_Shape,12075.9,1316.9,348.4,6.81,0.0,0.0,0.0,0.0,0.0,0.0,0.0,FAIL: AttributeError: 'Centerline' object has no attribute 'bounds'

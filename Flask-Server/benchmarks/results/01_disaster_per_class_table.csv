@@ -1,0 +1,5 @@
+Class,TP,FP,FN,Precision,Recall,F1
+collapsed_building,42,0,108,1.0,0.28,0.4375
+fire,27,2,123,0.931,0.18,0.3017
+flood,129,16,21,0.8897,0.86,0.8746
+traffic_incident,118,250,16,0.3207,0.8806,0.4701

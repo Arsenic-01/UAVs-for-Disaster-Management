@@ -1,0 +1,70 @@
+{
+  "video": "test.mp4",
+  "frames_total": 300,
+  "confidence_ablation": [
+    {
+      "confidence_threshold": 0.3,
+      "frames_inspected": 60,
+      "frames_with_person": 2,
+      "total_person_detections": 2,
+      "avg_persons_per_positive_frame": 1.0
+    },
+    {
+      "confidence_threshold": 0.5,
+      "frames_inspected": 60,
+      "frames_with_person": 0,
+      "total_person_detections": 0,
+      "avg_persons_per_positive_frame": 0.0
+    },
+    {
+      "confidence_threshold": 0.7,
+      "frames_inspected": 60,
+      "frames_with_person": 0,
+      "total_person_detections": 0,
+      "avg_persons_per_positive_frame": 0.0
+    }
+  ],
+  "frame_skip_and_dedup_ablation": [
+    {
+      "frame_skip_k": 1,
+      "frames_inferred": 300,
+      "mean_infer_ms": 28.87,
+      "effective_stream_fps": 34.64,
+      "event_recall_vs_k1": 1.0,
+      "raw_db_alerts": 0,
+      "dedup_db_alerts": 0,
+      "duplicate_reduction_pct": 0.0
+    },
+    {
+      "frame_skip_k": 3,
+      "frames_inferred": 100,
+      "mean_infer_ms": 28.91,
+      "effective_stream_fps": 103.77,
+      "event_recall_vs_k1": 1.0,
+      "raw_db_alerts": 0,
+      "dedup_db_alerts": 0,
+      "duplicate_reduction_pct": 0.0
+    },
+    {
+      "frame_skip_k": 5,
+      "frames_inferred": 60,
+      "mean_infer_ms": 28.85,
+      "effective_stream_fps": 173.33,
+      "event_recall_vs_k1": 1.0,
+      "raw_db_alerts": 0,
+      "dedup_db_alerts": 0,
+      "duplicate_reduction_pct": 0.0
+    },
+    {
+      "frame_skip_k": 10,
+      "frames_inferred": 30,
+      "mean_infer_ms": 29.0,
+      "effective_stream_fps": 344.82,
+      "event_recall_vs_k1": 1.0,
+      "raw_db_alerts": 0,
+      "dedup_db_alerts": 0,
+      "duplicate_reduction_pct": 0.0
+    }
+  ],
+  "distance_formula_analysis": {}
+}

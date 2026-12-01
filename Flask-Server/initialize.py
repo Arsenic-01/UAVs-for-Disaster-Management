@@ -75,7 +75,7 @@ app.secret_key = config.SECRET_KEY
 app.config['DEBUG'] = False
 
 app.config['HOST'] = '0.0.0.0'
-app.make_null_session
+# app.make_null_session
 
 twilio_client = Client(config.TWILIO_ACCOUNT_ID, config.TWILIO_ACCOUNT_TOKEN)
 

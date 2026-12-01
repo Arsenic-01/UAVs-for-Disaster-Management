@@ -81,8 +81,8 @@ SMS_NUMBER = "+1 251 564 0316"
 SMS_TO = ["+91 8421985646", "+91 7498659885", "+91 7498659885"]
 
 # DB Configurations
-DB_USER = "team_nikola"
-DB_PASSWORD = "password"
+DB_USER = "root"
+DB_PASSWORD = "root"
 
 DISASTER_DETECTION = False
 
