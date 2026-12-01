@@ -31,6 +31,7 @@ CLASS_INDEX_MAP = {
     1: "fire",
     2: "flood",
     3: "traffic_incident",
+    4: "normal",
 }
 
 

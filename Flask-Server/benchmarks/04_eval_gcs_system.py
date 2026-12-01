@@ -17,8 +17,8 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 import config
 
-# Adjust scheme to "https" if server.py runs with cert.pem/key.pem
-GCS_BASE_URL = f"http://127.0.0.1:{config.FLASK_PORT}"
+# server.py runs over HTTPS when cert.pem / key.pem are present
+GCS_BASE_URL = f"https://127.0.0.1:{config.FLASK_PORT}"
 N_ITERATIONS = 100
 BENCH_TAG = "BENCH_TEST_IMG"
 
@@ -50,7 +50,6 @@ def benchmark_mysql_write_read(n=N_ITERATIONS):
             _ = cur.fetchall()
             select_ms.append((time.perf_counter() - t1) * 1000.0)
 
-        # Clean up benchmark rows so DB stays clean
         cur.execute("DELETE FROM people_location WHERE captured_image_id LIKE %s", (f"{BENCH_TAG}%",))
     conn.close()
 
@@ -76,6 +75,9 @@ def benchmark_gcs_endpoints(endpoints, concurrency_levels=(1, 2, 4), n_req=60):
     results = []
     for ep in endpoints:
         url = f"{GCS_BASE_URL}{ep}"
+        sample_resp = requests.get(url, timeout=5, verify=False)
+        print(f"[PROBE] {url} -> HTTP {sample_resp.status_code}")
+
         for workers in concurrency_levels:
             latencies = []
             ok_count = 0
@@ -108,9 +110,9 @@ if __name__ == "__main__":
     print(" ", db_stats)
 
     print("\n=== [4B] Benchmarking Live Flask GCS Endpoints ===")
-    # Update paths if your api/api.py uses slightly different GeoJSON route names
     test_endpoints = [
         "/",
+        "/preflight_checks",
         "/api/people_location",
         "/api/fire_location",
         "/api/flood_location",

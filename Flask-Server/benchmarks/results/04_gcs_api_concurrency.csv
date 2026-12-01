@@ -1,0 +1,16 @@
+endpoint,concurrent_clients,requests,success_rate_pct,mean_ms,p95_ms,req_per_sec
+/,1,60,100.0,31.94,45.2,31.21
+/,2,60,100.0,42.89,58.04,46.0
+/,4,60,100.0,64.37,93.83,61.48
+/preflight_checks,1,60,100.0,62.43,66.87,16.0
+/preflight_checks,2,60,100.0,113.57,140.82,17.42
+/preflight_checks,4,60,100.0,201.65,250.72,19.76
+/api/people_location,1,60,0.0,38.21,52.85,26.1
+/api/people_location,2,60,0.0,40.13,58.95,49.62
+/api/people_location,4,60,0.0,63.36,88.92,61.7
+/api/fire_location,1,60,0.0,31.82,42.92,31.34
+/api/fire_location,2,60,0.0,40.99,60.34,48.62
+/api/fire_location,4,60,0.0,68.6,97.28,56.76
+/api/flood_location,1,60,0.0,30.95,44.49,32.23
+/api/flood_location,2,60,0.0,39.68,58.22,50.19
+/api/flood_location,4,60,0.0,66.24,83.79,59.87
