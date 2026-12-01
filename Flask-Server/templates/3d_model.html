@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="WebODM Contributors">
+    <link rel="icon" type="image/png" href="/media/CACHE/images/settings/logo512/731db2a2858e254fed9caa3ec4170dc4.png" sizes="32x32">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static',filename='css/3d_model/bootstrap.min.css')}}" />
+    <!-- <link rel="stylesheet" type="text/css" href="/static/app/css/bootstrap.min.css" /> -->
+    <link href="{{url_for('static',filename='css/3d_model/font-awesome.min.css')}}" rel="stylesheet" type="text/css">
+    <!-- <link href="/static/app/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
+    <link href="{{url_for('static',filename='css/3d_model/metisMenu.min.css')}}" rel="stylesheet">
+    <!-- <link href="/static/app/css/metisMenu.min.css" rel="stylesheet"> -->
+    <!-- <link href="/static/app/css/sb-admin-2.css" rel="stylesheet"> -->
+    <link href="{{url_for('static',filename='css/3d_model/sb-admin-2.css')}}" rel="stylesheet">
+    
+
+    <script src="{{url_for('static',filename='js/3d_model/modernizr-2.8.3.min.js')}}"></script>
+    <script src="{{url_for('static',filename='js/3d_model/es6-shim.min.js')}}"></script>
+    <!-- <script src="/static/app/js/vendor/modernizr-2.8.3.min.js"></script> -->
+    <script src="{{url_for('static',filename='js/3d_model/jquery-1.11.2.min.js')}}"></script>
+    <!-- <script src="/static/app/js/vendor/es6-shim.min.js"></script> -->
+    <!-- <script src="/static/app/js/vendor/jquery-1.11.2.min.js"></script> -->
+    <script src="{{url_for('static',filename='js/3d_model/system.js')}}"></script>
+    <!-- <script src="/static/app/js/vendor/system.js"></script> -->
+
+    <script type="text/javascript" src="{{url_for('static',filename='js/3d_model/main-11d6f6fc9069410cf9fd.js')}}" ></script>
+    <!-- <script type="text/javascript" src="/static/app/bundles/main-11d6f6fc9069410cf9fd.js" ></script> -->
+<!-- <link type="text/css" href="/static/app/bundles/css/main-11d6f6fc9069410cf9fd.css" rel="stylesheet" /> -->
+<link type="text/css" href="{{url_for('static',filename='css/3d_model/main-11d6f6fc9069410cf9fd.css')}}" rel="stylesheet" />
+
+<script src="{{url_for('static',filename='js/3d_model/measure/main.js')}}"></script>
+<script src="{{url_for('static',filename='js/3d_model/lightning/add_cost_estimate.js')}}"></script>
+<!-- <script src='/plugins/measure/main.js'></script> -->
+<script src='/plugins/fullscreen/main.js'></script>
+<script src="{{url_for('static',filename='js/3d_model/fullscreen/main.js')}}"></script>
+<!-- <script src='/plugins/lightning/add_cost_estimate.js'></script> -->
+<!-- <script src='/plugins/contours/main.js'></script> -->
+<script src="{{url_for('static',filename='js/3d_model/contour/main.js')}}"></script>    
+    
+
+    <title>Task of 2020-05-12T10:36:38.174Z - Team Nikola</title>
+
+    <link rel="stylesheet" href="/static/CACHE/css/76ef6fdf1a1c.css" type="text/css" />
+
+    <style type="text/css">
+        
+    </style>
+</head>
+<body data-admin-utc-offset="0">
+
+    <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+    <!--
+            
+                          
+                <li>
+                    <a class="page-scroll" href="/admin/">Admin Panel</a>
+                </li>
+                
+                <li>
+                    <a class="page-scroll" href="/logout/">Logout</a>
+                </li>
+            
+            </ul>
+-->
+    <div id="wrapper">
+        
+
+        <nav id="navbar-top" class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                
+    
+
+    
+    <ul class="nav navbar-top-links navbar-right">
+        <li class="dropdown">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                <i class="fa fa-user fa-fw"></i>  <i class="fa fa-caret-down"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-user">
+                <li class="user-profile">
+                    Hello, Mayur<br/>
+                    <span class="email"></span>
+                </li>
+                <li class="divider"></li>
+                <li><a href="/logout/"><i class="fa fa-sign-out-alt fa-fw"></i> Logout</a>
+                </li>
+            </ul>
+            <!-- /.dropdown-user -->
+        </li>
+        <!-- /.dropdown -->
+    </ul>
+    
+
+                <a class="navbar-brand" href="/"><img src="/media/CACHE/images/settings/logo512/50f6009f0bdc5be2c8894895181fb226.png" alt="Team Nikola" /></a>
+                <a class="navbar-link" href="/"><p class="navbar-text">Team Nikola</p></a>
+            </div>
+
+            
+    <div class="navbar-default sidebar" role="navigation">
+        <div class="sidebar-nav navbar-collapse">
+            <ul class="nav" id="side-menu">
+                <li>
+                    <a href="/dashboard/"><i class="fa fa-tachometer-alt fa-fw"></i> Dashboard</a>
+                </li>
+                
+                
+                
+                
+
+                
+                
+                    <li>
+                        <a href="/plugins/diagnostic/"><i class="fa fa-chart-pie fa-fw"></i> Diagnostic</a>
+
+                        
+                    </li>
+                
+                    <li>
+                        <a href="/plugins/lightning/"><i class="fa fa-bolt fa-fw"></i> Lightning Network</a>
+
+                        
+                    </li>
+                
+                    <li>
+                        <a href="/plugins/posm-gcpi/"><i class="fa fa-map-marker-alt fa-fw"></i> GCP Interface</a>
+
+                        
+                    </li>
+                
+
+                
+                <li>
+                    <a href="#"><i class="fa fa-wrench fa-fw"></i> Processing Nodes<span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        
+                        <li>
+                            <a href="/processingnode/2/"><span class="fa fa-laptop theme-color-button-danger"></span> http://f1ccc6d7.in.ngrok.io:0</a>
+                        </li>
+                        
+                        <li>
+                            <a href="/processingnode/1/"><span class="fa fa-laptop "></span> node-odm-1</a>
+                        </li>
+                        
+
+                        
+                        <li>
+                            <a href="/admin/nodeodm/processingnode/add/"><span class="fa fa-plus-circle"></span> Add New</a>
+                        </li>
+                        
+                    </ul>
+                    <!-- /.nav-second-level -->
+                </li>
+                
+
+                
+                <li>
+                    <a href="#"><i class="fa fa-cogs fa-fw"></i> Administration<span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        
+                        
+                        <li>
+                            <a href="/admin/auth/user/"><i class="fa fa-user fa-fw"></i> Accounts</a>
+                        </li>
+                        <li>
+                            <a href="/admin/auth/group/"><i class="fa fa-users fa-fw"></i> Groups</a>
+                        </li>
+                        
+
+                        <li>
+                            <a href="/admin/app/setting/1/change/"><i class="fa fa-magic fa-fw"></i> Brand</a>
+                        </li>
+                        <li>
+                            <a href="/admin/app/theme/1/change/"><i class="fa fa-paint-brush fa-fw"></i> Theme</a>
+                        </li>
+                        <li>
+                            <a href="/admin/app/plugin/"><i class="fa fa-plug fa-fw"></i> Plugins</a>
+                        </li>
+                        <li>
+                            <a href="/admin/app/"><i class="fa fa-cog fa-fw"></i> Application</a>
+                        </li>
+                    </ul>
+                </li>
+                
+            </ul>
+        </div>
+        <!-- /.sidebar-collapse -->
+    </div>
+    <!-- /.navbar-static-side -->
+
+        </nav>
+
+        
+<div id="page-wrapper">
+    <section class="main">
+        <div class="content">
+            
+
+            
+                
+            
+
+            
+            <script type="text/javascript" src="{{url_for('static',filename='js/3d_model/ModelView-11d6f6fc9069410cf9fd.js')}}" async></script>
+            <link type="text/css" href="{{url_for('static',filename='css/3d_model/ModelView-11d6f6fc9069410cf9fd.css')}}" rel="stylesheet" async/>
+            <!-- <script type="text/javascript" src="/static/app/bundles/ModelView-11d6f6fc9069410cf9fd.js" async></script> -->
+<!-- <link type="text/css" href="/static/app/bundles/css/ModelView-11d6f6fc9069410cf9fd.css" rel="stylesheet" async/> -->
+
+	<h3><i class="fa fa-cube"></i> Task of 2020-05-12T10:36:38.174Z</h3>
+	
+	<div data-modelview class="full-height"
+		
+			data-task="{&quot;id&quot;: &quot;c898e20a-765e-430d-a22e-b28326318c25&quot;, &quot;project&quot;: 1, &quot;available_assets&quot;: [&quot;all.zip&quot;, &quot;orthophoto.tif&quot;, &quot;georeferenced_model.laz&quot;, &quot;textured_model.zip&quot;, &quot;orthophoto_tiles.zip&quot;, &quot;cameras.json&quot;], &quot;public&quot;: false}"
+		
+			data-public="false"
+		
+	></div>
+
+
+        </div>
+    </section>
+</div>
+
+    </div>
+
+    
+    
+    
+
+</body>
+<script src="{{url_for('static',filename='js/3d_model/metisMenu.min.js')}}"></script>
+<!-- <script src="/static/app/js/vendor/metisMenu.min.js"></script> -->
+<script>
+$(function(){
+    $('#side-menu').metisMenu();
+
+    $(window).bind("load resize", function() {
+        var topOffset = 50;
+        var width = (this.window.innerWidth > 0) ? this.window.innerWidth : this.screen.width;
+        if (width < 768) {
+            $('div.navbar-collapse').addClass('collapse');
+            topOffset = 100; // 2-row-menu
+        } else {
+            $('div.navbar-collapse').removeClass('collapse');
+        }
+
+        var height = ((this.window.innerHeight > 0) ? this.window.innerHeight : this.screen.height) - 1;
+        height = height - topOffset;
+        if (height < 1) height = 1;
+        if (height > topOffset) {
+            $("#page-wrapper").css("min-height", (height) + "px");
+        }
+    });
+
+    var url = window.location;
+    var element = $('ul.nav a').filter(function() {
+     return this.href == url;
+    }).addClass('active').parent();
+
+    while(true){
+        if (element.is('li')){
+            element = element.parent().addClass('in');
+        } else {
+            break;
+        }
+    }
+
+    if (element.parent().is('li')) element.parent().addClass('active');
+});
+
+</script>
+<script src="{{url_for('static',filename='js/3d_model/bootstrap.min.js')}}"></script>
+<!-- <script src="/static/app/js/vendor/bootstrap.min.js"></script> -->
+
+</html>

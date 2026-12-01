@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="UAVs for Disaster Management">
+    <meta name="author" content="Team Nikola">
+    
+    <title>PreFlight Checks</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename='css/bootstrap.min.css')}}">
+    <!-- integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" --> 
+    <!-- <script src="{{url_for('static',filename='js/jquery-min.js')}}" ></script> -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src=" {{url_for('static',filename='js/socket.io.min.js')}}
+"></script>
+  
+    <script src="{{url_for('static',filename='js/preflight_checks_updated.js')}}"> </script>
+  
+    <script>
+      function plan_mission(){
+        location.href="{{url_for('input_area')}}";
+      }
+    </script>
+       <style type="text/css">
+            svg {
+     width: 50px;
+     display: block;
+     margin: 10px auto 0;
+}
+/* .success {
+     display: none;
+}
+ */
+ .path {
+     stroke-dasharray: 1000;
+     stroke-dashoffset: 0;
+}
+ .path.circle {
+     -webkit-animation: dash 0.9s ease-in-out;
+     animation: dash 0.9s ease-in-out;
+
+}
+ .path.line {
+     stroke-dashoffset: 1000;
+     -webkit-animation: dash 0.9s 0.35s ease-in-out forwards;
+     animation: dash 0.9s 0.35s ease-in-out forwards;
+}
+ .path.check {
+     stroke-dashoffset: -100;
+     -webkit-animation: dash-check 0.9s 0.35s ease-in-out forwards;
+     animation: dash-check 0.9s 0.35s ease-in-out forwards;
+
+}
+
+ p {
+     text-align: center;
+     margin: 20px 0 60px;
+     font-size: 1.25em;
+}
+ p.success {
+     color: #73af55;
+}
+ p.error {
+     color: #d06079;
+}
+ @-webkit-keyframes dash {
+     0% {
+         stroke-dashoffset: 1000;
+    }
+     100% {
+         stroke-dashoffset: 0;
+    }
+}
+ @keyframes dash {
+     0% {
+         stroke-dashoffset: 1000;
+    }
+     100% {
+         stroke-dashoffset: 0;
+    }
+}
+ @-webkit-keyframes dash-check {
+     0% {
+         stroke-dashoffset: -100;
+    }
+     100% {
+         stroke-dashoffset: 900;
+    }
+}
+ @keyframes dash-check {
+     0% {
+         stroke-dashoffset: -100;
+    }
+     100% {
+         stroke-dashoffset: 900;
+    }
+}
+       </style> 
+        <style type="text/css">
+             /*@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,700;0,900;1,700&display=swap');*/
+
+
+              body {
+                font-size: .875rem;
+              }
+              h1{
+                font-family: "Lato";
+                font-size: 40px;
+                color: #626069;
+                background-color: #FFF;
+                border-radius: 50px;
+              }
+              h6{
+
+                font-size: 20px;
+                color: #626069;
+                background-color: #FFF;
+                margin: 20px;
+              }
+              h4{
+                color : #ffffff;
+              }
+              .row {
+                background-color: #FFF;
+                padding: 10px;
+                font-family: "Lato";
+              }
+
+              .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 100; /* Behind the navbar */
+                padding: 48px 0 0; /* Height of navbar */
+                box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+              }
+
+
+              .sidebar-sticky {
+                position: relative;
+                top: 0;
+                height: calc(100vh - 48px);
+                padding-top: .5rem;
+                background-color: #343a40;
+                overflow-x: hidden;
+                overflow-y: auto; /* Scrollable contents if viewport is shorter than content.*/
+                }
+
+              @supports ((position: -webkit-sticky) or (position: sticky)) {
+                .sidebar-sticky {
+                  position: -webkit-sticky;
+                  position: sticky;
+                }
+              }
+
+              .sidebar .nav-link {
+                font-weight: 400;
+                font-size: 20px;
+                color: #DCDCDC;
+              }
+
+              
+              .sidebar .nav-link.active {
+                color: #007bff;
+              }
+
+              
+
+              .sidebar-heading {
+                font-size: .75rem;
+                text-transform: uppercase;
+              }
+
+              /*
+               * Content
+               */
+
+              [role="main"] {
+                padding-top: 60px; /* Space for fixed navbar */
+                background-color: #eeeeee;
+              }
+
+              /*
+               * Navbar
+               */
+
+              .navbar-brand {
+                padding-top: .75rem;
+                padding-bottom: .75rem;
+                font-size: 1.3rem;
+                font-variant-position: center;
+                background-color: rgba(0, 0, 0, .25);
+                box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+              }
+
+              .navbar .form-control {
+                padding: .75rem 1rem;
+                border-width: 0;
+                border-radius: 0;
+              }
+
+              .form-control-dark {
+                color: #fff;
+                background-color: rgba(255, 255, 255, .1);
+                border-color: rgba(255, 255, 255, .1);
+              }
+
+              .form-control-dark:focus {
+                border-color: transparent;
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, .25);
+              }
+
+              .fas {
+                color: green;
+                padding-left: 15px;
+                /* display: none; */
+                
+              }
+              .far{
+                color: red;
+                padding-left: 15px;
+              }
+
+              .spinner-border{
+                margin-left: 15px;
+              }
+
+       </style>
+       <style>
+				#div1 { display: none; }
+				#div2 { display: none; }
+				#div3 { display: none; }
+				#div4 { display: none; }
+				#div5 { display: none; }
+				#div6 { display: none; }
+				#div7 { display: none; }
+				#div8 { display: none; }
+				#div9 { display: none; }
+				#div10 { display: none; }
+				#div11 { display: none; }
+				#div12 { display: none; }
+        #preflight_check1{display: none;}
+        #preflight_check2{display: none;}
+        #preflight_check3{display: none;}
+
+        
+        
+        #drone1{display: flex;
+        align-items: center;}
+        #drone1 >h5{
+          margin-top: 5px;
+          color: white;
+          transition: transform .2s;
+        }
+
+        #drone1 :hover{
+          transform: scale(1.2);
+         
+         
+        }
+        #drone2{display: flex;
+        align-items: center;}
+        #drone2 >h5{
+          margin-top: 5px;
+          color: white;
+          transition: transform .2s;
+        }
+        #drone2 :hover{
+          transform: scale(1.2);
+         
+         
+        }
+        #drone3{display: flex;
+        align-items: center;}
+        #drone3 >h5{
+          margin-top: 5px;
+          color: white;
+          transition: transform .2s;
+        }
+       
+        #drone3 :hover{
+          transform: scale(1.2);
+         
+         
+        }
+        
+
+		</style>
+        <script type="text/javascript">
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div1" ).show();
+			  }, 2000);
+
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div2" ).show();
+			  }, 3000);
+
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div3" ).show();
+			  }, 4000);
+
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div4" ).show();
+			  }, 5000);
+
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div5" ).show();
+			  }, 6000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div6" ).show();
+			  }, 7000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div7" ).show();
+			  }, 8000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div8" ).show();
+			  }, 9000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div9" ).show();
+			  }, 10000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div10" ).show();
+			  }, 11000);
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div11" ).show();
+			  }, 12000);
+
+			setTimeout(
+			  function() 
+			  {
+			    $( "#div12" ).show();
+        }, 13000);
+        
+        // setTimeout(
+			  // function() 
+			  // {
+        //   $( "#preflight_check1" ).show();
+         
+        //   $('#loading1').hide()
+        
+        // }, 14000); 
+        // setTimeout(
+			  // function() 
+			  // {
+        //   $( "#preflight_check2" ).show();
+         
+        //   $('#loading2').hide()
+        
+        // }, 14500); 
+        setTimeout(
+			  function() 
+			  {
+          $( "#preflight_check3" ).show();
+         
+          $('#loading3').hide()
+        
+        }, 14700); 
+        
+        </script>
+        <script>
+          function preflight(e){
+            console.log(e.target.id)
+          }
+        </script>
+  </head>
+
+  <body>
+  
+    <nav class="navbar navbar-dark fixed-top bg-dark flex-md-nowrap p-0 shadow">
+      <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#"><img src="{{url_for('static',filename='images/icon.png')}}">  Team Nikola</a>
+      <h4>Ground Control Station</h4>
+      <ul class="navbar-nav px-3">
+        <li class="nav-item text-nowrap">
+          <a class="nav-link" href="{{url_for('login')}}">Logout</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+          <div class="sidebar-sticky">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link " href="{{url_for('homepage')}}">
+                  <span data-feather="home"></span>
+                  Dashboard <span class="sr-only"></span>
+                </a>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="{{url_for('preflight_checks_ui')}}">
+                  <span data-feather="home"></span>
+                  Preflight Checks <span class="sr-only">(current)</span>
+                </a>
+                </a>
+              </li>
+              <div class="nav-link" href="#" id="drone_display"  ></div>
+             
+            
+          </div>
+        </nav>
+        <!-- <div class="spinner-border text-danger" id="loading" ></div>
+                        <div id='preflight_check'>
+                          <i class="fas fa-check fa-lg" id="correct"></i>
+                          <i class="far fa-times-circle fa-lg" id="incorrect"></i>
+                        </div>  -->
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+         <!--  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Dashboard</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              
+            </div>
+          </div> -->
+          <center><h1>Hardware & Preflight Checks</h1></center>
+          <center><h1 id ="drone_dynamic"> Drone 1 </h1></center>
+          <br>
+                  <!-- <div class="row">
+                        <div class="col-6 col-md-4"><h6>Parameter</h6></div>
+                        <div class="col-6 col-md-4"><h6>NA</h6></div>
+                        <div class="col-6 col-md-4"><h6>Sucess/Fail</h6></div>
+                  </div> -->
+                  <div id='div1' class="div1">
+                  <div class="row">
+                          <div class="col-6 col-md-4">
+                                <h6>Onboard Flight Controller : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                               <h6 id='fc_connection'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='fc_connection_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='fc_connection_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div2' class="div2">
+                         <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>System Status : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='system_status'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">    
+                            <svg id='system_status_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='system_status_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div3' class="div3">						
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Accelerometer : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='accelerometer'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='accelerometer_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='accelerometer_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                     </div>
+<br>
+					 <div id='div4' class="div4">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Barometer : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='barometer'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='barometer_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='barometer_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>
+<br>
+    				 <div id='div5' class="div5">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Compass : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='compass'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='compass_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='compass_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>
+<br>
+					 <div id='div6' class="div6">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>GPS Lock Status : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='gps_status'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='gps_status_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='gps_status_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div7' class="div7">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Current Available GPS Satellites : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='gps_visible_sat'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='gps_visible_sat_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='gps_visible_sat_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div8' class="div8">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Advanced Position Estimator Status : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='ekf_status'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='ekf_status_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='ekf_status_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div9' class="div9">
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Current Battery Level : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='battery_level'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='battery_level_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='battery_level_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div10' class="div10">                       
+                        <div class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>UAV Armed Status : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='is_armable'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">  
+                            <svg id='is_armable_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='is_armable_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>    
+<br>
+					 <div id='div11' class="div11">
+                        <div  class="row">
+                          <div class="col-6 col-md-4">
+                          <h6>Last MavLink Message : </h6>
+                          </div>
+                          <div class="col-6 col-md-3">
+                            <h6 id='heart_beat'>NA</h6>
+                          </div>  
+                          <div class="col-6 col-md-4">
+                            <svg id='heart_beat_s'version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#73AF55" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <polyline class="path check" fill="none" stroke="#73AF55" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="100.2,40.2 51.5,88.8 29.8,67.5 "/>
+                              </svg>
+                            <!-- <p id='success' class="success"></p> -->
+                            <svg id='heart_beat_f' version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.2 130.2">
+                                <circle class="path circle" fill="none" stroke="#D06079" stroke-width="6" stroke-miterlimit="10" cx="65.1" cy="65.1" r="62.1"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="34.4" y1="37.9" x2="95.8" y2="92.3"/>
+                                <line class="path line" fill="none" stroke="#D06079" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" x1="95.8" y1="38" x2="34.4" y2="92.2"/>
+                              </svg>
+                          </div>
+                        </div>
+                    </div>   
+                    <br>
+                    <br>
+                    <br>
+                    <div id='div12' class="div12">
+                       
+                        <!-- <center><input type="button" onclick="plan_mission()" value="Plan a Mission" ></center> -->
+                        <!-- <center><button id='button'>Plan Mission</button></center> -->
+                        <center><button id="button"class="btn btn-success btn-lg btn-block" onclick="plan_mission()">Plan a Mission</button></center>
+                </div>
+                <br>
+                <br>
+                <br>
+                <br>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================================JavaScript================================================== -->
+            <script src="{{url_for('static',filename='js/jquery-3.2.1.slim.min.js')}}" ></script>
+            <!-- integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script> -->
+            <!-- <script src=" {{url_for('static',filename='js/popper.min.js')}}"></script> -->
+             <!-- integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" --> 
+            <script src=" {{url_for('static',filename='js/bootstrap.min.js')}}"></script> 
+            <!-- integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" -->
+               
+   
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Sidebar 07</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+
+		<link rel="stylesheet" href="{{url_for('static',filename='css/font_awesome.min.css')}} ">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/socket.io/1.3.6/socket.io.min.js"></script>
+    <script src="{{url_for('static',filename='js/jquery.min.js')}}"></script> 
+    <script src="{{url_for('static',filename='js/real_time_drone_data.js')}}"> </script>
+    
+    <script>
+      function toggleFeed() {
+        var x = document.getElementById("show_feed");
+        if (x.style.display === "none") {
+          x.style.display = "block";
+          document.getElementById("feedbutton").innerHTML = "Hide Drone Feed";
+        } else {
+          x.style.display = "none";
+          document.getElementById("feedbutton").innerHTML = "Show Drone Feed";
+        }
+      }
+
+    </script>
+  </head>
+  <body>
+
+		<div class="wrapper d-flex align-items-stretch">
+			<nav id="sidebar" class="active">
+				<h1><a href="index.html" class="logo">M.</a></h1>
+        <ul class="list-unstyled components mb-5">
+          <li class="active">
+            <a href="#"><span class="fa fa-home"></span> Dashboard</a>
+          </li>
+          <li>
+              <a href="#"><span class="fa fa-user"></span> About</a>
+          </li>
+          <li>
+            <a href="#"><span class="fa fa-sticky-note"></span> Blog</a>
+          </li>
+          <li>
+            <a href="#"><span class="fa fa-cogs"></span> Services</a>
+          </li>
+          <li>
+            <a href="#"><span class="fa fa-paper-plane"></span> Contacts</a>
+          </li>
+        </ul>
+
+        <div class="footer">
+
+        </div>
+    	</nav>
+
+        <!-- Page Content  -->
+      <div id="content" class="p-4 p-md-5">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+          <div class="container-fluid">
+
+            <button type="button" id="sidebarCollapse" class="btn btn-primary">
+              <i class="fa fa-bars"></i>
+              <span class="sr-only">Toggle Menu</span>
+            </button>
+            <button class="btn btn-dark d-inline-block d-lg-none ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="nav navbar-nav ml-auto">
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="#">logout</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <center><h2>Live Drone Feed <h2></center><br>
+          <center><button id="feedbutton" onclick="toggleFeed()">Hide Drone Feed</button></center>
+          <br>
+        <div id ="show_feed">
+          <!-- <center>Hello</center> -->
+          <center><img src="image.png"  onerror="this.src='/static/images/feed_error.png';" width="1000" height="700"></center>
+          <!-- <center><img src="{{ url_for('video_stream') }}"  onerror="this.src='/static/images/feed_error.png';" width="1000" height="700"></center> -->
+        </div>
+        <h3>Drone Connection Status : </h3><h3 id='drone_connection_status'>NA</h3>  
+        <h3>Battery : </h3><h3 id='battery'>NA</h3>
+        <br>
+        <h3>GPS Location : </h3><h3 id='gps_location'>NA</h3>
+        <br>
+        <h3>Altitude : </h3><h3 id='altitude'>NA</h3>
+        <br>
+        <h3>Distance from Home : </h3><h3 id='distance_from_home'>NA</h3>
+        <br>
+        <h3>Compass Heading : </h3><h3 id='compass_heading'>NA</h3>
+        <br>
+        <h3>Companion Computer Status : </h3><h3 id='companion_status'>NA</h3>
+      <!-- <div id="log">
+        </div>  -->
+
+      </div>
+      </div><br>
+      <br>
+      
+     
+    </div>
+    <!-- <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script> -->
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+    
+    <script src="{{url_for('static',filename='js/popper.js')}}"></script>
+    <script src="{{url_for('static',filename='js/bootstrap.min.js')}}"></script>
+    <script src="{{url_for('static',filename='js/main.js')}}"></script>
+  </body>
+</html>

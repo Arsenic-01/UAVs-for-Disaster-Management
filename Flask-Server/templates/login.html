@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Login</title>
+	
+	<!-- <script src="{{url_for('static',filename='js/jquery.min.js')}}" type="text/javascript"></script> -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+	<link rel="stylesheet" href="{{url_for('static',filename='css/bootstrap.min.css')}}" >
+
+	<style type="text/css">
+		h2{
+			font-size: 50px;
+			border-radius:50px; 
+			background-color: #eeeeee;
+		}
+
+	</style>
+	<script>
+		$(document).ready(function() {
+                 $("#submit").click(function (event) {
+                    event.preventDefault();
+                    var formdata = new FormData($('#uploadform')[0]);
+					console.log(formdata)
+					$.ajax({
+                 		type: 'POST',
+                 		enctype: 'multipart/form-data',
+                 		url: "/",
+                 		processData: false,
+                 		contentType: false,
+                 		data: formdata,
+                 		statusCode: {
+							401: function() {
+								Swal.fire({
+									icon: 'error',
+									title: 'Oops...',
+									text: 'Username or Password is Wrong !!!',
+								})
+                     		}
+						 },	
+						 success: function(data, textStatus) {
+								if (data.redirect) {
+									console.log(data)
+									// data.redirect contains the string URL to redirect to
+									window.location.href = data.redirect;
+								} 
+							}
+             		}); 
+                 });
+             });
+
+	</script>
+</head>
+<body style="background-color: #1C2331">
+
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="offset-md-4 col-md-4">
+				<br><br>
+				<br>
+				<br>
+				<br>
+				<br>
+				<br>
+				<br>
+				<center><img src="{{url_for('static',filename='images/icon.png')}}", height='80'><br><br><br><h2 class="text-info">Team Nikola</h2></center>
+				<br><br><br>
+				<div style="text-align:center;"><h1><p class="text-info">Login</p></h1></div>
+				<br>
+
+				<form id="uploadform"  method="POST">
+
+					<div class="form-group">
+						<label for=""></label>
+						<input type="text" class="form-control" name="username" placeholder="Enter your username">
+						
+					</div>
+
+					<div class="form-group">
+						<label for=""></label>
+						<input type="password" class="form-control" name="password" placeholder="Enter your Password">
+						
+					</div>
+
+					<br><br><br>
+					<div style="text-align:center;">
+						<button id='submit' class="btn btn-info btn-lg" >Login</button>
+					
+					</div>
+
+				</form>
+				{% if error %}
+					<p class="error"><strong>Error!</strong>{{ error }}</p>
+				{% endif %}
+
+				
+
+			</div>
+		
+
+		</div>
+	
+	</div>
+
+
+
+
+
+	
+	<script src="{{url_for('static',filename='js/popper16.min.js')}}"></script>
+	<!-- integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script> -->
+	<script src=" {{url_for('static',filename='js/bootstrap5.min.js')}}"></script> 
+	<!-- integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script> -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+</body>
+</html>
+
+

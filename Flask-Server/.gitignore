@@ -1,0 +1,20 @@
+__pycache__/
+
+static/detected_people/*
+static/detected_fire_images/*
+static/detected_flood_images/*
+static/detected_incident_images/*
+static/detected_structural_damage_images/*
+
+
+
+.scannerwork/
+
+mobilenet_ssd__frozen_tensorrt.pb
+model/mobilenet_ssd__frozen_tensorrt.pb
+model/ssd_mobilenet_v2_coco.pb
+../People Detection/
+video.sdp
+
+
+Flask-Server/*.mp4

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="UAVs for Disaster Management">
+    <meta name="author" content="Team Nikola">
+    
+    <title>Mission Area</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename='css/bootstrap.min.css')}}" >
+    <script src="{{url_for('static',filename='js/jquery-3.2.1.slim.min.js')}}" ></script>
+    <script src="{{url_for('static',filename='js/mapbox-gl.js')}}"></script>
+    <link href="{{url_for('static',filename='css/mapbox-gl.css')}}" rel="stylesheet" />
+
+    <!-- <link href="dashboard.css" rel="stylesheet"> -->
+    <script type="text/javascript" src="{{url_for('static',filename='js/socket.io.min.js')}}"></script>
+
+    <!-- <style src="{{url_for('static',filename='css/dashboard.css')}}"> </style> -->
+  
+      <script>
+        function toDashboard() {
+          location.href="{{url_for('homepage')}}";
+        }
+        
+      </script>
+       <style type="text/css">
+         #map {height: 700px; width: 100%; }
+          .calculation-box {
+                height: 100px;
+                width: 170px;
+                position: absolute;
+                bottom: 80px;
+                left: 10px;
+                background-color: rgba(255, 255, 255, 0.9);
+                padding-bottom: 15px;
+                text-align: center;
+                }
+
+          p {
+              font-family: 'Open Sans';
+              margin: 0;
+              font-size: 13px;
+          }
+       </style> 
+        <script src=" {{url_for('static',filename='js/turf.min.js')}}"></script>
+        <script src=" {{url_for('static',filename='js/mapbox_gl_draw.js')}}"></script>
+        <script src="{{url_for('static',filename='js/axios.min.js')}} "></script>
+        <style type="text/css">
+             @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,700;0,900;1,700&display=swap');
+
+
+              body {
+                font-size: .875rem;
+              }
+              h1{
+                font-family: "Lato",sans-serif;
+                font-size: 40px;
+                color: #626069;
+                background-color: #FFF;
+                border-radius: 50px;
+              }
+              h4{
+                color : #ffffff;
+              }
+
+              .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 100; /* Behind the navbar */
+                padding: 48px 0 0; /* Height of navbar */
+                box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+              }
+
+
+              .sidebar-sticky {
+                position: relative;
+                top: 0;
+                height: calc(100vh - 48px);
+                padding-top: .5rem;
+                background-color: #343a40;
+                overflow-x: hidden;
+                overflow-y: auto; /* Scrollable contents if viewport is shorter than content.*/
+                }
+
+              @supports ((position: -webkit-sticky) or (position: sticky)) {
+                .sidebar-sticky {
+                  position: -webkit-sticky;
+                  position: sticky;
+                }
+              }
+
+              .sidebar .nav-link {
+                font-weight: 400;
+                font-size: 20px;
+                color: #DCDCDC;
+              }
+
+              
+              .sidebar .nav-link.active {
+                color: #00ffff;
+                font-weight: 600
+              }
+
+              
+
+              .sidebar-heading {
+                font-size: .75rem;
+                text-transform: uppercase;
+              }
+
+              /*
+               * Content
+               */
+
+              [role="main"] {
+                padding-top: 60px; /* Space for fixed navbar */
+                background-color: #eeeeee;
+              }
+
+              /*
+               * Navbar
+               */
+
+              .navbar-brand {
+                padding-top: .75rem;
+                padding-bottom: .75rem;
+                font-size: 1.3rem;
+                font-variant-position: center;
+                background-color: rgba(0, 0, 0, .25);
+                box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+              }
+
+              .navbar .form-control {
+                padding: .75rem 1rem;
+                border-width: 0;
+                border-radius: 0;
+              }
+
+              .form-control-dark {
+                color: #fff;
+                background-color: rgba(255, 255, 255, .1);
+                border-color: rgba(255, 255, 255, .1);
+              }
+
+              .form-control-dark:focus {
+                border-color: transparent;
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, .25);
+              }
+
+       </style>
+       <style type="text/css">
+              .button {
+                padding: 15px;
+                margin: 15px;
+              }
+              .calculated-area .msg {
+                margin-top: 50px;
+                /* padding-top: 5px; */
+              }
+             .panel {
+                border:none;
+                -webkit-border-radius: 0px;
+                -moz-border-radius: 0px;
+                border-radius: 0px;
+                -webkit-box-shadow: none;
+                -moz-box-shadow: none;
+                box-shadow: none;
+                margin-bottom: 0px;
+              }
+
+              .panel .panel-heading {
+                line-height: 34px;
+                padding: 0 15px;
+                min-height: 34px;
+                border-left: 1px solid #ccc;
+                border-right: 1px solid #ccc;
+                -webkit-border-radius: 0px;
+                -moz-border-radius: 0px;
+                border-radius: 0px;
+                position: relative;
+                box-shadow: inset 0 -2px 0 rgba(0,0,0,.05);
+                -moz-box-shadow: inset 0 -2px 0 rgba(0,0,0,.05);
+                -webkit-box-shadow: inset 0 -2px 0 rgba(0,0,0,.05);
+              }
+
+              .panel .panel-body {
+                border-width: 1px 1px 1px;
+                border-style: solid;
+                border-top: none;
+                border-right-color: #ccc!important;
+                border-bottom-color: #ccc!important;
+                border-left-color: #ccc!important;
+                background-color: #FFF;
+              }
+
+              .panel.panel-primary {
+                border-color: #007bff;
+              }
+
+              .panel.panel-primary .panel-heading,
+              .panel.panel-primary .panel-footer {
+                background: #5dc3e7;
+                color: #092f3d;
+                border-color: #20a8d8;
+              }
+
+              .panel.panel-success {
+                border-color: #79c447;
+              }
+
+              .panel.panel-success .panel-heading,
+              .panel.panel-success .panel-footer {
+                background: #a3d781;
+                color: #284315;
+                border-color: #79c447;
+              }
+
+              .panel.panel-info {
+                border-color: #67c2ef;
+              }
+
+              .panel.panel-info .panel-heading,
+              .panel.panel-info .panel-footer {
+                background: #17a2b8;
+                color: #FFF;
+                border-color: #67c2ef;
+              }
+
+              .panel.panel-warning {
+                border-color: #fabb3d;
+              }
+
+              .panel.panel-warning .panel-heading,
+              .panel.panel-warning .panel-footer {
+                background: #fcd588;
+                color: #815703;
+                border-color: #fabb3d;
+              }
+
+              .panel.panel-danger {
+                border-color: #ff5454;
+              }
+
+              .panel.panel-danger .panel-heading,
+              .panel.panel-danger .panel-footer {
+                background: #ffa1a1;
+                color: #a10000;
+                border-color: #ff5454;
+              }
+
+              .panel-content{
+                  padding: 10px;
+              }
+       </style>
+        
+  </head>
+
+  <body>
+  
+    <nav class="navbar navbar-dark fixed-top bg-dark flex-md-nowrap p-0 shadow">
+      <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#"><img src="{{url_for('static',filename='images/icon.png')}}">  Team Nikola</a>
+      <h4>Ground Control Station</h4>
+      <ul class="navbar-nav px-3">
+        <li class="nav-item text-nowrap">
+          <a class="nav-link" href="{{url_for('login')}}">Logout</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+          <div class="sidebar-sticky">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link " href="{{url_for('homepage')}}">
+                  <span data-feather="home"></span>
+                  Dashboard <span class="sr-only">(current)</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="{{url_for('homepage')}}">
+                  <span data-feather="home"></span>
+                  Mission Planner <span class="sr-only">(current)</span>
+                </a>
+              </li>    
+            </ul>
+
+            
+              
+        
+          </div>
+        </nav>
+
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+         <!--  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Dashboard</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              
+            </div>
+          </div> -->
+          <center><h1>Mission Planner</h1></center>
+          <br>
+                    <div class="row">
+                      
+                      <div id="map"></div>
+                        <div class="calculation-box">
+                            <!-- <p>Draw a polygon using the draw tools.</p> -->
+                            <div id="calculated-area">
+                              <strong id="msg">Draw a polygon for mission planning</strong>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <br>
+
+                    <div id="button">
+                      <center><button class="btn btn-success btn-lg btn-block" onclick="toDashboard()">Proceed With Selected Mission</button></center>
+                    </div>    
+                 
+      
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================================JavaScript================================================== -->
+            <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+               
+            <script>
+              mapboxgl.accessToken = 'pk.eyJ1IjoicHJhbmVzaGRoYWtlIiwiYSI6ImNrYWprMDM0djA3NDMzMGxzeTQzcXA1OXQifQ.bS7NxuxOyiP68q9_z5YneA';
+              var current_lat = ''
+              var current_lon = ''
+              lineColors = ['#34c6eb','#f54542']
+              axios.get("https://"+document.domain+":"+location.port+"/api/get_current_gps")
+              .then(response => {
+                console.log("data : ",response.data.geometry.coordinates);
+                current_lat = response.data.geometry.coordinates[1];
+                current_lon = response.data.geometry.coordinates[0];
+
+              
+              console.log("lat",current_lat);
+              console.log("logn",current_lon);
+              var map = new mapboxgl.Map({
+                  container: 'map', // container id
+                  style: 'mapbox://styles/mapbox/satellite-v9', //hosted style id
+                  center: [current_lat, current_lon], // starting position
+                  zoom: 17 // starting zoom
+              });
+
+            
+
+              var draw = new MapboxDraw({
+                  displayControlsDefault: false,
+                  controls: {
+                      polygon: true,
+                      trash: true
+                  }
+              });
+
+            
+              map.addControl(draw);
+
+              map.on('draw.create', updateArea);
+              map.on('draw.delete', updateArea);
+              // map.on('draw.update', updateArea);
+
+            
+              var output_data = [];
+              function updateArea(e) {
+                  var data = draw.getAll();
+                  console.log("actual data : ",data.features[0].geometry.coordinates[0]);
+                  var a = data.features[0].geometry.coordinates[0]
+                  a.forEach(element => {
+                    coordinates = {}
+                    console.log("coordinates : ",element);
+                    coordinates["latitude"] = element[1]
+                    coordinates["longitude"] = element[0]
+                    output_data.push(coordinates);
+                  });
+
+                  output = { output_data }
+                  console.log("data to server : ",output);
+                  // axios.post('https://'+document.domain+':'+location.port+'/api/polygon_coordinates',output, {
+                  //     headers: {
+                  //         'Content-type': 'application/json'
+                  //     }
+                  // })
+                  axios.get('https://'+document.domain+':'+location.port+'/api/polygon_coordinates_fixed')
+                  .then((response) => {
+                      console.log("response Data : ",response.data);
+                      var path_data = response.data
+                      var count = Object.keys(path_data).length
+                      console.log("count : ",count)
+                      for(i=1;i <= count; i++) {
+                        map.addSource(i.toString(), {
+                            'type': 'geojson',
+                            'data': {
+                              'type': 'Feature',
+                              'properties': {},
+                              'geometry': {
+                                'type': 'LineString',
+                                'coordinates': path_data["polygon" + i.toString()]
+                              }
+                            }
+                          }
+                          
+                        );
+                        // console.log("color: ", lineColors[i.toString()])
+                        map.addLayer({
+                          'id': i.toString(),
+                          'type': 'line',
+                          'source': i.toString(),
+                          'layout': {
+                            'line-join': 'round',
+                            'line-cap': 'round',
+                          },
+                          'paint': {
+                            'line-color': lineColors[i.toString()-1],
+                            'line-width': 4
+                          }
+                        });
+                      }
+                  },(error) => {
+                      console.log(error);
+                  });
+
+                  var answer = document.getElementById('calculated-area');
+                  if (data.features.length > 0) {
+                      var area = turf.area(data);
+                      // restrict to area to 2 decimal points
+                      var rounded_area = Math.round(area * 100) / 100;
+                      answer.innerHTML =
+                          '<p>Mission Coverage Area</p>' + 
+                          '<p><strong>' +
+                          rounded_area +
+                          '</strong></p><p>square meters</p>';
+                  } else {
+                      answer.innerHTML = '';
+                      if (e.type !== 'draw.delete')
+                          alert('Use the draw tools to draw a polygon!');
+                  }
+              }
+            });
+          </script>
+             
+  </body>
+</html>
