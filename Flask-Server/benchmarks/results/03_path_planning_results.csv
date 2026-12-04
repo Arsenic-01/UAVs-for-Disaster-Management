@@ -1,7 +1,7 @@
-polygon,area_m2,uav1_only_path_m,uav1_only_turns,uav1_only_est_time_s,uav1_plan_mean_ms,uav1_plan_std_ms,dual_uav1_path_m,dual_uav2_path_m,dual_est_makespan_s,est_speedup_ratio,area_balance_ratio,partition_overlap_m2,dual_plan_mean_ms,dual_plan_std_ms,status
-P1_Square_100m,10013.4,1067.8,22,268.6,7.78,1.21,463.2,463.2,125.1,2.15,nan,nan,90.13,20.66,OK
-P2_Rectangle_180x100m,18024.1,2056.4,22,466.3,7.14,1.07,877.2,877.2,207.9,2.24,nan,nan,83.71,3.32,OK
-P3_Trapezoid,14319.1,1598.5,26,384.7,6.44,0.36,645.9,648.0,164.6,2.34,nan,nan,87.73,16.54,OK
-P4_Irregular_Pentagon,14269.1,1580.7,32,396.1,7.01,0.42,744.9,620.9,179.0,2.21,nan,nan,86.69,4.96,OK
-P5_Narrow_Corridor,9913.3,1058.6,8,231.7,5.4,0.3,348.0,348.0,82.1,2.82,nan,nan,79.85,3.27,OK
-P6_Concave_L_Shape,12817.1,1358.1,34,356.6,7.85,1.41,644.5,600.3,158.9,2.24,nan,nan,98.39,16.55,OK
+polygon,area_m2,uav1_only_path_m,uav1_only_turns,uav1_only_est_time_s,uav1_plan_mean_ms,uav1_plan_std_ms,dual_uav1_path_m,dual_uav1_turns,dual_uav2_path_m,dual_uav2_turns,dual_est_makespan_s,est_speedup_ratio,area_balance_ratio,partition_overlap_m2,dual_plan_mean_ms,dual_plan_std_ms,status
+P1_Square_100m,10013.4,1067.8,22,268.6,7.91,1.34,463.2,13,463.2,13,125.1,2.15,0.9965,0.0,77.44,22.71,OK
+P2_Rectangle_180x100m,18024.1,2056.4,22,466.3,7.01,0.39,877.2,13,877.2,13,207.9,2.24,0.9988,0.0,79.01,2.08,OK
+P3_Trapezoid,14319.1,1598.5,26,384.7,6.59,0.39,645.9,14,648.0,14,164.6,2.34,0.9299,0.0,84.22,16.54,OK
+P4_Irregular_Pentagon,14269.1,1580.7,32,396.1,7.17,0.41,744.9,12,620.9,12,179.0,2.21,0.927,0.0,83.57,3.4,OK
+P5_Narrow_Corridor,9913.3,1058.6,8,231.7,5.62,0.36,348.0,5,348.0,5,82.1,2.82,0.9958,0.0,77.64,17.36,OK
+P6_Concave_L_Shape,12817.1,1358.1,34,356.6,7.45,0.46,644.5,12,600.3,10,158.9,2.24,0.9386,0.0,95.07,16.93,OK

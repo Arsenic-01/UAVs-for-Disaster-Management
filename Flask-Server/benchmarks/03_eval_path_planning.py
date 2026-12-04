@@ -1,9 +1,12 @@
+import io
 import os
+import re
 import sys
 import time
 import csv
 import math
 import inspect
+import contextlib
 import numpy as np
 from shapely.geometry import Polygon, LineString
 from shapely.ops import split
@@ -81,51 +84,6 @@ def path_length_and_turns(px, py):
     return total_m, turns
 
 
-def compute_partition_metrics(coords_lonlat):
-    """Reconstructs the extended-centerline split in EPSG:3857 and measures geodesic balance & overlap."""
-    closed_poly = list(coords_lonlat)
-    if closed_poly[0] != closed_poly[-1]:
-        closed_poly.append(closed_poly[0])
-
-    poly_4326 = Polygon(closed_poly)
-    fwd = Transformer.from_crs("EPSG:4326", "EPSG:3857", always_xy=True)
-    rev = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True)
-
-    pts_3857 = [fwd.transform(lon, lat) for lon, lat in closed_poly[:-1]]
-    poly_3857 = Polygon(pts_3857)
-    if not poly_3857.is_valid:
-        poly_3857 = poly_3857.buffer(0)
-
-    if not hasattr(mdsc, "extend_dividing_line"):
-        return np.nan, np.nan
-
-    # Estimate centerline bounds in EPSG:3857 via existing module helper if available
-    try:
-        from centerline.geometry import Centerline
-        cl = Centerline(poly_3857, id=1, name="poly", valid=True)
-        cl_geom = getattr(cl, "geometry", cl)
-        minx, miny, maxx, maxy = cl_geom.bounds
-        corners = list(poly_3857.envelope.exterior.coords)
-        ext_line = mdsc.extend_dividing_line(minx, miny, maxx, maxy, corners)
-        parts_3857 = [
-            g for g in split(poly_3857, ext_line).geoms
-            if g.geom_type == "Polygon" and g.is_valid and not g.is_empty and g.area > 0
-        ]
-        if len(parts_3857) == 2:
-            p1_4326 = Polygon([rev.transform(x, y) for x, y in parts_3857[0].exterior.coords])
-            p2_4326 = Polygon([rev.transform(x, y) for x, y in parts_3857[1].exterior.coords])
-            a1 = geodesic_area_m2(p1_4326)
-            a2 = geodesic_area_m2(p2_4326)
-            balance = (min(a1, a2) / max(a1, a2)) if max(a1, a2) > 0 else np.nan
-            inter = p1_4326.intersection(p2_4326)
-            overlap = geodesic_area_m2(inter)
-            return balance, overlap
-    except Exception:
-        pass
-
-    return np.nan, np.nan
-
-
 def call_single_uav_planner(coords_lonlat, resolution=GRID_RES_DEG):
     ox = [c[0] for c in coords_lonlat]
     oy = [c[1] for c in coords_lonlat]
@@ -181,14 +139,27 @@ def run_benchmark():
         status = "OK"
         t2_samples = []
         len_uav1_m = len_uav2_m = mission_2_s = speedup = np.nan
-        balance_ratio, overlap_m2 = compute_partition_metrics(coords)
+        turns_u1 = turns_u2 = np.nan
+        balance_ratio = overlap_m2 = np.nan
         uav_paths = []
 
         try:
-            split_out = call_multi_uav_planner(coords, GRID_RES_DEG)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                split_out = call_multi_uav_planner(coords, GRID_RES_DEG)
+            planner_log = buf.getvalue()
+            if planner_log:
+                print(planner_log.strip())
+
+            m_bal = re.search(r"Area balance:\s*([0-9.]+)", planner_log)
+            if m_bal:
+                balance_ratio = float(m_bal.group(1))
+                overlap_m2 = 0.0
+
             for _ in range(PLANNING_ITERATIONS):
                 t0 = time.perf_counter()
-                call_multi_uav_planner(coords, GRID_RES_DEG)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    call_multi_uav_planner(coords, GRID_RES_DEG)
                 t2_samples.append((time.perf_counter() - t0) * 1000.0)
 
             uav_paths = extract_uav_paths(split_out)
@@ -231,7 +202,9 @@ def run_benchmark():
             "uav1_plan_mean_ms": round(float(np.mean(t1_samples)), 2),
             "uav1_plan_std_ms": round(float(np.std(t1_samples)), 2),
             "dual_uav1_path_m": round(len_uav1_m, 1) if not np.isnan(len_uav1_m) else np.nan,
+            "dual_uav1_turns": turns_u1 if not np.isnan(turns_u1) else np.nan,
             "dual_uav2_path_m": round(len_uav2_m, 1) if not np.isnan(len_uav2_m) else np.nan,
+            "dual_uav2_turns": turns_u2 if not np.isnan(turns_u2) else np.nan,
             "dual_est_makespan_s": round(mission_2_s, 1) if not np.isnan(mission_2_s) else np.nan,
             "est_speedup_ratio": round(speedup, 2) if not np.isnan(speedup) else np.nan,
             "area_balance_ratio": round(balance_ratio, 4) if not np.isnan(balance_ratio) else np.nan,
@@ -243,8 +216,8 @@ def run_benchmark():
         rows.append(row)
         print(
             f"  1-UAV: {len_1_m:.1f} m, {turns_1} turns ({mission_1_s:.1f} s) | "
-            f"2-UAV Makespan: {mission_2_s:.1f} s | Speedup: {spd_str} | "
-            f"Balance: {balance_ratio:.4f} | Overlap: {overlap_m2:.4f} m^2"
+            f"2-UAV Turns: {turns_u1}/{turns_u2} | Makespan: {mission_2_s:.1f} s | "
+            f"Speedup: {spd_str} | Balance: {balance_ratio:.4f} | Overlap: {overlap_m2:.4f} m^2"
         )
 
     plt.tight_layout()

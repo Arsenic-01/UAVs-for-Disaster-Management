@@ -129,7 +129,7 @@ with detection_graph.as_default():
 
 
 def load_disaster_model():
-    model = load_model("./model/disaster_detection.h5")
+    model = load_model("./model/disaster_detection_v2.h5") # updated to v2 model
     model._make_predict_function() 
     print('model loaded') # just to keep track in your server
     return model

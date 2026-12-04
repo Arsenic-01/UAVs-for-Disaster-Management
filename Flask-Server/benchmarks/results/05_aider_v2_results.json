@@ -1,0 +1,47 @@
+{
+  "model_file": "disaster_detection_v2.h5",
+  "backbone": "MobileNetV2",
+  "img_size": [
+    224,
+    224
+  ],
+  "val_accuracy_pct": 96.17,
+  "val_macro_f1_pct": 93.57,
+  "test_accuracy_pct": 96.58,
+  "test_macro_f1_pct": 93.81,
+  "test_weighted_f1_pct": 96.56,
+  "latency_mean_ms": 11.17,
+  "latency_p95_ms": 11.44,
+  "per_class": {
+    "collapsed_building": {
+      "support": 76,
+      "precision_pct": 92.96,
+      "recall_pct": 86.84,
+      "f1_pct": 89.8
+    },
+    "fire": {
+      "support": 78,
+      "precision_pct": 98.67,
+      "recall_pct": 94.87,
+      "f1_pct": 96.73
+    },
+    "flood": {
+      "support": 79,
+      "precision_pct": 92.68,
+      "recall_pct": 96.2,
+      "f1_pct": 94.41
+    },
+    "normal": {
+      "support": 658,
+      "precision_pct": 98.04,
+      "recall_pct": 98.63,
+      "f1_pct": 98.33
+    },
+    "traffic_incident": {
+      "support": 73,
+      "precision_pct": 89.19,
+      "recall_pct": 90.41,
+      "f1_pct": 89.8
+    }
+  }
+}
